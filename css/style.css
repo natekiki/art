@@ -1,0 +1,130 @@
+@import url('https://cdn.jsdelivr.net/npm/xeicon@2.3.3/xeicon.min.css');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100;300;400;500;700;900&display=swap');
+
+* { margin:0; padding:0; box-sizing: border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:'Noto Sans KR', sans-serif; font-size:15px; color:#222; }
+li { list-style: none;}
+img, video { vertical-align:middle; }
+a { text-decoration:none; }
+.inner { width:1530px; margin:0 auto; }
+
+
+/* main visual */
+.main_visual { position: relative; }
+.main_visual video { width: 100%; }
+.btn01 { position:absolute; left:50%; top:50%; transform: translate(-50%, -50%); background: url(../images/bg_btn01.png) no-repeat center; width:275px; height:48px; line-height: 48px; text-align: center; opacity: 0; transition: opacity 0.7s; }
+.btn01 a { color:#fff; }
+.main_visual:hover  .btn01 { opacity: 1; }
+
+
+/* header */
+header { height: 117px; position:sticky; left:0; top:0; width: 100%; z-index: 9; display: flex; justify-content: space-between; background: rgba(255,255,255,0.6); box-shadow: 0 5px 7px rgba(150,150,150,0.2);  }
+.logo { padding-left: 70px; padding-top: 30px; }
+.gnb>li { display: inline-block; margin: 0 40px; font-size: 18px; font-weight: 700; padding-top: 40px; }
+header a {  color:#222; }
+.gnb>li:hover a { color:#c80000; }
+.icon { margin-right: 40px; font-size: 26px; }
+.icon a { display: inline-block; width:60px; line-height: 117px;  text-align: center; }
+.icon a:hover { background: #c80000; color:#fff; } 
+.icon>i { display: none; }
+
+
+/* main */
+.section_on { padding-top:200px; }
+h1 { font-size: 64px; font-weight: 100; margin-bottom: 80px; text-align: center; }
+.section_on ul { display: flex; justify-content: space-between; }
+.section_on li { width:23.5%; transition: transform 0.6s; }
+.section_on li:hover { transform: translate(0, 40px); }
+.section_on li img { width:100%; }
+.section_on h2 { font-size:26px; padding:20px 0; border-bottom: 1px solid #222; 
+    white-space:nowrap; text-overflow: ellipsis; overflow: hidden; } /* 여러줄에 걸친 긴 문장을 한줄로 말줄임표를 적용하여 표현 */
+.section_on p { color:#555; padding:10px 0; }
+.btn02 { width:165px; height:44px; background: url(../images/btn02_off.png) no-repeat center; text-align: center; line-height: 44px; }
+.btn02 a { color:#fff; display: block; } /* a태그는 인라인요소여서 속성을 블럭요소로 변경하면 버튼전체에 a태그속성이 적용 */
+.btn02:hover { background: url(../images/btn02_on.png) no-repeat center; }
+
+.section_notice { padding-top:200px; margin-bottom: 140px; }
+.section_notice .inner { padding-left:30%; }
+.board { border-top: 2px solid #555; }
+.board li { height: 60px; display: flex; justify-content: space-between;  align-items: center; border-bottom: 1px solid #555; }
+.board li:hover { cursor: pointer; background: #eee; color:#c80000; }
+
+.section_guide { padding-top:300px; background: #222;   }
+.section_guide .inner { display: flex; justify-content: space-between; }
+.visit { width: 460px; height: 640px; border-radius: 230px 230px 0 0; overflow: hidden; transform: translate(0, -400px); }
+.card { width: 64%; display: flex; justify-content: space-between; }
+.card ul { width: 48%; }
+.card ul:nth-child(1) { transform: translateY(-100px); } 
+.card li { background: #fff; height: 600px; margin-bottom: 60px; position: relative;  }
+.card li img { width: 100%; }
+.card .title { font-size:24px; font-weight:500; padding:40px 30px 10px; }
+.card p { padding:0 30px; }
+.view { position: absolute; left: 30px; bottom:30px; font-size:18px; font-weight:700; } /* 카드뉴스의 하단에 고정 */
+
+
+/* footer  */
+footer { background: #222; color:#eee; }
+.bottom1 { border-top: 1px solid #555; border-bottom: 1px solid #555; }
+.bottom1 .inner { display: flex; justify-content: space-between; }
+.bottom1 ol, .bottom1 ul { display: flex; }  /* 쉼표로 구분하는 그룹선택자 */
+.bottom1 ul li { margin-left:60px; padding-top: 20px; }
+.bottom1 a { color:#ddd; }
+.company li { margin-right: 30px; }
+.bottom2 { padding: 30px 0; color:#ddd; font-weight: 200; line-height: 2; }
+.bottom2 span { margin-right: 30px;}
+
+
+#m_header { display: none; }
+
+@media screen and (max-width:1530px) {
+    .inner { width: 100%; padding: 0 40px; overflow: hidden; }
+    .icon>i { display: inline-block; }
+    .gnb { display: none;}    
+
+    .section_notice .inner { padding-left:40px; }
+
+    .section_guide { padding-top:100px; background: #222;   }
+    .visit {  width:32%; height: 700px; border-radius: 300px 300px 0 0; overflow: hidden; transform: translate(0, 0); }
+    
+}
+
+@media screen and (max-width:1024px) {
+    header { justify-content: center; height: 70px; background: rgba(255,255,255,1); }
+    .logo { padding-left: 0; padding-top:20px; }
+    .logo img { height: 40px;}
+    .icon { display: none; }  
+
+    .section_on h2 { font-size:16px; padding:20px 0; border-bottom: 1px solid #222; }    
+    .section_guide .inner { display:block; }
+    .visit { width:80%; margin: 0 auto 200px ; }
+    .visit video{ width:100%; }
+    .card { width:100%;}
+    
+
+    #m_header { display:flex; position:fixed; left:0; bottom:0; width: 100%; height: 60px; line-height: 60px; font-size: 24px; background: #222; color:#fff; z-index: 10;  }
+    #m_header div { width: 25%; text-align: center; }
+    #m_header div a { color:#fff; } 
+    #m_header div i { cursor: pointer;}
+}
+
+@media screen and (max-width:760px) {
+    .inner { width: 100%; padding: 0 16px; }
+
+    .main_visual {display: none;}
+
+    .section_on ul { flex-wrap: wrap; }
+    .section_on li { width:48%; transition: transform 0.6s; margin-bottom: 80px; }
+    .section_notice .inner { padding-left:16px; }    
+    .visit { display: none; }
+    .card { flex-wrap: wrap;}
+    .card ul { width: 100%;}
+    .card ul:nth-child(1) { transform: translateY(0); } 
+
+    footer { margin-bottom: 60px;}
+    .bottom1 .inner { flex-wrap: wrap; justify-content: center; }
+    .bottom1 ul li { margin-left:60px; padding-top: 0px; padding-bottom: 20px; }
+    .company li { margin-right: 30px; }
+    .bottom2 { padding: 30px 0; color:#ddd; font-weight:300; line-height:1.6; font-size: 14px; }
+    .bottom2 span { display: block;}
+}
